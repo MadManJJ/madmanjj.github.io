@@ -36,6 +36,9 @@ jobs:
       - name: Build
         run: dx build --release --platform web 
 
+      - name: Add client-side routing fallback
+        run: cp target/dx/personal-site/release/web/public/index.html target/dx/personal-site/release/web/public/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: target/dx/personal-site/release/web/public
